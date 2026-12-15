@@ -1,0 +1,5 @@
+com\finflow\service\TransactionServiceTest.class
+com\finflow\integration\ConcurrencyTransferIntegrationTest.class
+com\finflow\service\AuthServiceTest.class
+com\finflow\service\AccountServiceTest.class
+com\finflow\integration\FinFlowIntegrationTest.class

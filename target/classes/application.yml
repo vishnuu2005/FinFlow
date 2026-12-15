@@ -1,0 +1,67 @@
+server:
+  port: ${APP_PORT:8080}
+
+spring:
+  application:
+    name: finflow
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:finflow}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:finflow_user}
+    password: ${DB_PASSWORD:finflow_secret}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 3000ms
+
+finflow:
+  jwt:
+    secret: ${JWT_SECRET:4f7c9e2b1d8a6f3c5e0b9a7d2c4f6e8a1b3d5f7c9e0a2b4d6f8a1c3e5b7d9f0a}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  cache:
+    enabled: true
+    account-ttl-seconds: 300
+    balance-ttl-seconds: 120
+  rate-limit:
+    login-max-attempts: 5
+    login-window-seconds: 300
+  bootstrap:
+    admin-enabled: true
+    admin-username: ${ADMIN_USERNAME:admin}
+    admin-email: ${ADMIN_EMAIL:admin@finflow.local}
+    admin-password: ${ADMIN_PASSWORD:Admin@12345}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.finflow: INFO
+    com.finflow.audit: INFO

@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:finflow_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+finflow:
+  cache:
+    enabled: false
+  rate-limit:
+    login-max-attempts: 100
+    login-window-seconds: 60
+  bootstrap:
+    admin-enabled: true
+    admin-username: admin
+    admin-email: admin@finflow.local
+    admin-password: Admin@12345
